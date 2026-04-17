@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>CyberMzazi - Login or Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=dev">
+    <script src="live-reload.js?v=dev" defer></script>
+    <script src="auth.js?v=dev" defer></script>
+</head>
+<body>
+    <div class="landing auth-page">
+        <header class="landing-header">
+            <a class="nav-brand" href="index.html">
+                <span class="brand-icon" aria-hidden="true">🛡️</span>
+                <span class="brand-name">CyberMzazi</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#problem">Problem</a>
+                <a href="index.html#features">Features</a>
+                <a href="index.html#timeline">Timeline</a>
+                <a href="index.html#impact">Impact</a>
+            </nav>
+            <a class="nav-cta" href="index.html">Back Home</a>
+        </header>
+
+        <main class="auth-shell">
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <span class="hero-pill">Parent Dashboard Access</span>
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to view your child safety insights and weekly summaries.</p>
+                </div>
+                <form class="auth-form" id="loginForm">
+                    <div class="form-grid">
+                        <label>Email or Phone
+                            <input type="text" id="loginIdentifier" placeholder="you@email.com" required>
+                        </label>
+                        <label>Password
+                            <input type="password" id="loginPin" placeholder="••••••••" required>
+                        </label>
+                    </div>
+                    <div class="auth-row">
+                        <label class="auth-check">
+                            <input type="checkbox" id="rememberLogin">
+                            Remember me
+                        </label>
+                        <button class="link-btn" type="button">Forgot PIN?</button>
+                    </div>
+                    <button class="primary-btn" type="submit">Login</button>
+                </form>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <span class="hero-pill">Create an Account</span>
+                    <h1>Register</h1>
+                    <p>Set up a secure account to receive alerts and guidance.</p>
+                </div>
+                <form class="auth-form" id="registerForm">
+                    <div class="form-grid">
+                        <label>Full Name
+                            <input type="text" id="regName" placeholder="Parent/Guardian" required>
+                        </label>
+                        <label>Email
+                            <input type="email" id="regEmail" placeholder="you@email.com" required>
+                        </label>
+                        <label>Phone
+                            <input type="tel" id="regPhone" placeholder="+254" required>
+                        </label>
+                        <label>Password
+                            <input type="password" id="regPin" placeholder="Minimum 8 characters" minlength="8" required>
+                        </label>
+                    </div>
+                    <div class="form-section">
+                        <div class="section-title">Children to Protect</div>
+                        <p class="section-helper">Add each child and their phone number for monitoring.</p>
+                        <div class="child-list" id="childrenContainer"></div>
+                        <button class="ghost-btn" type="button" id="addChildBtn">+ Add Another Child</button>
+                    </div>
+                    <button class="primary-btn" type="submit">Create Account</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

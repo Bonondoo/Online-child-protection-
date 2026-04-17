@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>CyberMzazi - Child Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=dev">
+    <script src="live-reload.js?v=dev" defer></script>
+    <script src="child.js?v=dev" defer></script>
+</head>
+<body>
+    <div class="landing child-page">
+        <header class="landing-header">
+            <div class="nav-brand">
+                <span class="brand-icon" aria-hidden="true">🛡️</span>
+                <span class="brand-name">CyberMzazi</span>
+            </div>
+            <nav class="nav-links">
+                <a href="child.html">Child Dashboard</a>
+                <a href="dashboard.html">Parent View</a>
+                <a href="#apps">Apps</a>
+                <a href="#alerts">Live Alerts</a>
+            </nav>
+            <div class="nav-actions">
+                <span class="parent-chip" id="childName">Child Dashboard</span>
+                <button class="ghost-btn" id="backToParent">Back to Parent</button>
+            </div>
+        </header>
+
+        <main class="dashboard-shell">
+            <section class="dashboard-card" id="apps">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Child View</span>
+                        <h1>Apps monitored for risky messages</h1>
+                        <p>Tap an app to simulate a message and push it to the parent dashboard in real time.</p>
+                    </div>
+                    <div class="status-pill" id="childStatus">Live sync ready</div>
+                </div>
+                <div class="app-grid" id="appGrid"></div>
+            </section>
+
+            <section class="dashboard-card" id="alerts">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Live Alerts</span>
+                        <h2>Most recent detections</h2>
+                        <p>These are anonymized summaries sent to parents immediately.</p>
+                    </div>
+                </div>
+                <div class="activity-list" id="childLiveList"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

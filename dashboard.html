@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>CyberMzazi - Parent Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=dev">
+    <script src="live-reload.js?v=dev" defer></script>
+    <script src="dashboard.js?v=dev" defer></script>
+</head>
+<body>
+    <div class="landing dashboard-page">
+        <header class="landing-header">
+            <div class="nav-brand">
+                <span class="brand-icon" aria-hidden="true">🛡️</span>
+                <span class="brand-name">CyberMzazi</span>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html">Overview</a>
+                <a href="child.html">Child View</a>
+                <a href="test-simulator.html">Test Simulator</a>
+                <a href="#threat-settings">Settings</a>
+                <a href="#resources">Resources</a>
+                <a href="#privacy">Privacy</a>
+            </nav>
+            <div class="nav-actions">
+                <span class="parent-chip" id="parentWelcome">Parent Dashboard</span>
+                <button class="ghost-btn" id="logoutBtn">Log out</button>
+            </div>
+        </header>
+
+        <main class="dashboard-shell">
+            <section class="dashboard-card" id="overview">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Header / Overview</span>
+                        <h1>Monitoring Status</h1>
+                        <p>Keep tabs on risky activity while protecting your child's privacy.</p>
+                    </div>
+                    <div class="status-pill" id="statusPill">Monitoring Active</div>
+                </div>
+                <div class="overview-grid">
+                    <div class="overview-item">
+                        <span class="label">Last sync</span>
+                        <span class="value" id="lastSync">Just now</span>
+                    </div>
+                    <div class="overview-item">
+                        <span class="label">Age group</span>
+                        <div class="segmented" id="ageGroupToggle">
+                            <button class="segment" data-age="12-15">12-15</button>
+                            <button class="segment" data-age="16-18">16-18</button>
+                        </div>
+                    </div>
+                    <div class="overview-item">
+                        <span class="label">Monitoring</span>
+                        <label class="switch">
+                            <input type="checkbox" id="monitoringToggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-card" id="threat-settings">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Threat Detection Settings</span>
+                        <h2>Tailor the AI sensitivity</h2>
+                        <p>Higher sensitivity catches risks earlier, but may flag more chats.</p>
+                    </div>
+                </div>
+                <div class="settings-grid">
+                    <div class="settings-block">
+                        <span class="label">Sensitivity</span>
+                        <div class="slider-row">
+                            <input type="range" min="0" max="2" step="1" id="sensitivitySlider">
+                            <span class="pill" id="sensitivityLabel">Medium</span>
+                        </div>
+                        <span class="helper">Sheng tip: Ikiwa "High", tutakuonyesha warning mapema.</span>
+                    </div>
+                    <div class="settings-block">
+                        <span class="label">Monitor these apps</span>
+                        <div class="check-grid" id="appChecklist"></div>
+                        <input class="text-input" type="text" id="otherApp" placeholder="Other app">
+                    </div>
+                    <div class="settings-block">
+                        <span class="label">Enable alerts</span>
+                        <div class="toggle-list">
+                            <label class="toggle-row">
+                                <span>Sextortion</span>
+                                <input type="checkbox" id="alertSextortion" checked>
+                            </label>
+                            <label class="toggle-row">
+                                <span>Grooming</span>
+                                <input type="checkbox" id="alertGrooming" checked>
+                            </label>
+                            <label class="toggle-row">
+                                <span>Predatory Betting</span>
+                                <input type="checkbox" id="alertBetting" checked>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <button class="primary-btn" id="applySettings">Apply Changes</button>
+            </section>
+
+            <section class="dashboard-card" id="children">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Children & Live Alerts</span>
+                        <h2>Registered children</h2>
+                        <p>Only AI summaries are shown. No raw chat content is displayed.</p>
+                    </div>
+                    <div class="status-pill" id="liveStatus">Live feed: paused</div>
+                </div>
+                <div class="child-summary">
+                    <div class="child-list" id="childList"></div>
+                    <div class="child-alerts">
+                        <div class="child-alerts-header">
+                            <h3 id="childAlertsTitle">Select a child</h3>
+                            <div class="child-controls">
+                                <button class="ghost-btn" id="toggleLive">Start live feed</button>
+                                <button class="ghost-btn" id="clearLive">Clear feed</button>
+                            </div>
+                        </div>
+                        <div class="activity-list" id="childAlertList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-card" id="activity">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Recent Activity Summary</span>
+                        <h2>Last 14 days (anonymized)</h2>
+                        <p>No raw chat content. Only AI summaries are shown.</p>
+                    </div>
+                </div>
+                <div class="activity-list" id="activityList"></div>
+            </section>
+
+            <section class="dashboard-card" id="resources">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Educational Resources</span>
+                        <h2>Talk with confidence</h2>
+                        <p>Short guides for Kenyan families, with Sheng prompts included.</p>
+                    </div>
+                </div>
+                <div class="resource-list" id="resourceList"></div>
+                <button class="ghost-btn" id="generateAdvice">Generate custom advice</button>
+            </section>
+
+            <section class="dashboard-card" id="reporting">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Reporting & Consent</span>
+                        <h2>Serious incidents</h2>
+                        <p>Evidence only leaves the phone with your explicit consent.</p>
+                    </div>
+                </div>
+                <button class="primary-btn" id="reportBtn" disabled>Review & Report Serious Incident</button>
+                <div class="toggle-list">
+                    <label class="toggle-row">
+                        <span>Auto-notify me for high-risk only</span>
+                        <input type="checkbox" id="notifyHighRisk" checked>
+                    </label>
+                    <label class="toggle-row">
+                        <span>Daily summary email</span>
+                        <input type="checkbox" id="dailySummary">
+                    </label>
+                </div>
+                <input class="text-input" type="email" id="summaryEmail" placeholder="Email address">
+                <label class="toggle-row">
+                    <span>Allow child to see detection alerts</span>
+                    <input type="checkbox" id="childAlerts" checked>
+                </label>
+            </section>
+
+            <section class="dashboard-card" id="privacy">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Privacy & Security</span>
+                        <h2>On-device by default</h2>
+                        <p>All processing happens on-device. No data leaves this phone without your explicit consent.</p>
+                    </div>
+                </div>
+                <div class="footer-actions">
+                    <button class="ghost-btn" id="privacyPolicy">View Privacy Policy</button>
+                    <button class="ghost-btn" id="deleteLogs">Delete All Logs</button>
+                    <button class="ghost-btn" id="unpairDevice">Unpair Child's Device</button>
+                </div>
+                <div class="contact-card">
+                    <div>
+                        <strong>Need help?</strong>
+                        <p>Childline Kenya: <a href="tel:116">116</a></p>
+                        <form id="helpForm">
+                            <input class="text-input" type="text" placeholder="Share your concern">
+                            <button class="primary-btn" type="submit">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="detailModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeDetail">Close</button>
+            <h3 id="detailTitle">Threat Details</h3>
+            <p id="detailBody"></p>
+        </div>
+    </div>
+
+    <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closePrivacy">Close</button>
+            <h3>Privacy Promise</h3>
+            <p>All processing stays on this device. Evidence is only shared when you explicitly consent.</p>
+        </div>
+    </div>
+
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeReport">Close</button>
+            <h3>Choose Incident</h3>
+            <div id="reportList"></div>
+            <label class="toggle-row">
+                <span>I consent to share evidence with DCI</span>
+                <input type="checkbox" id="reportConsent">
+            </label>
+            <button class="primary-btn" id="exportReport">Generate encrypted export</button>
+        </div>
+    </div>
+</body>
+</html>

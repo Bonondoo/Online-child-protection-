@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>CyberMzazi - Test Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=dev">
+    <script src="live-reload.js?v=dev" defer></script>
+    <script src="test-simulator.js?v=dev" defer></script>
+</head>
+<body>
+    <div class="landing simulator-page">
+        <header class="landing-header">
+            <div class="nav-brand">
+                <span class="brand-icon" aria-hidden="true">🛡️</span>
+                <span class="brand-name">CyberMzazi</span>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html">Parent Dashboard</a>
+                <a href="child.html">Child View</a>
+                <a href="test-simulator.html">Test Simulator</a>
+            </nav>
+            <div class="nav-actions">
+                <span class="parent-chip">Demo Mode</span>
+                <button class="ghost-btn" id="backToParent">Back to Parent</button>
+            </div>
+        </header>
+
+        <main class="dashboard-shell">
+            <section class="dashboard-card">
+                <div class="card-header">
+                    <div>
+                        <span class="hero-pill">Safe Test Simulator</span>
+                        <h1>Generate mock threats</h1>
+                        <p>Use this to demo the real-time pipeline. All messages are simulated.</p>
+                    </div>
+                    <div class="status-pill" id="simStatus">Simulator idle</div>
+                </div>
+
+                <div class="simulator-grid">
+                    <div class="simulator-panel">
+                        <span class="label">Select child</span>
+                        <select id="childSelect" class="text-input"></select>
+
+                        <span class="label">Platform</span>
+                        <div class="app-grid" id="simAppGrid"></div>
+
+                        <span class="label">Threat type</span>
+                        <div class="toggle-list" id="threatSelect"></div>
+
+                        <label class="toggle-row">
+                            <span>Auto-send every 8 seconds</span>
+                            <input type="checkbox" id="autoSend">
+                        </label>
+                        <button class="primary-btn" id="sendNow">Send simulated threat</button>
+                    </div>
+
+                    <div class="simulator-panel">
+                        <span class="label">Latest simulated messages</span>
+                        <div class="activity-list" id="simLog"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
